@@ -7,6 +7,15 @@ Check the [`README Run` section](https://github.com/cryostatio/cryostat?tab=read
 - [probes.tar.gz](compose/probes.tar.gz)
 - [credentials.tar.gz](compose/credentials.tar.gz)
 
+Once you have downloaded these volume initialization files, you can create your local volumes:
+```bash
+for i in *.tar.gz ; do \
+    f=$(echo $i | cut -d. -f1); \
+    podman volume create $f; \
+    podman volume import $f $f.tar.gz; \
+done
+```
+
 ```yaml
 name: compose
 services:
