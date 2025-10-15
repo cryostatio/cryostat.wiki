@@ -1,5 +1,12 @@
 Check the [`README Run` section](https://github.com/cryostatio/cryostat?tab=readme-ov-file#run) for complete details on how to customize and generate your own compose file for different use cases. Below is a sample compose file which you can download, modify as needed, and use with `docker compose up` to get a running Cryostat instance on your workstsation. This of course requires `docker` and `docker-compose` to be installed and working on your machine. You will need to either use the `smoketest.bash` script locally to initialize the Cryostat configuration volumes, or else download the preset `.tar.gz` archives linked below `docker volume import` each one. Once this comes up you can open [`https://localhost:8443`](https://localhost:8443) in your browser to visit the Cryostat UI. The default credentials are `user:pass`.
 
+- [auth_proxy_cfg.tar.gz](compose/auth_proxy_cfg.tar.gz)
+- [auth_proxy_certs.tar.gz](compose/auth_proxy_certs.tar.gz)
+- [jmxtls_cfg.tar.gz](compose/jmxtls_cfg.tar.gz)
+- [templates.tar.gz](compose/templates.tar.gz)
+- [probes.tar.gz](compose/probes.tar.gz)
+- [credentials.tar.gz](compose/credentials.tar.gz)
+
 ```yaml
 name: compose
 services:
