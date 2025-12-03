@@ -1,4 +1,4 @@
-Check the [`README Run` section](https://github.com/cryostatio/cryostat?tab=readme-ov-file#run) for complete details on how to customize and generate your own compose file for different use cases. Below is a sample compose file which you can download, modify as needed, and use with `docker compose up` to get a running Cryostat instance on your workstation. This of course requires `docker` and `docker-compose` to be installed and working on your machine. You will need to either use the `smoketest.bash` script locally to initialize the Cryostat configuration volumes, or else download the preset `.tar.gz` archives linked below `docker volume import` each one. Once this comes up you can open [`https://localhost:8443`](https://localhost:8443) in your browser to visit the Cryostat UI. The default credentials are `user:pass`.
+Check the [`README Run` section](https://github.com/cryostatio/cryostat?tab=readme-ov-file#run) for complete details on how to customize and generate your own compose file for different use cases (ex. external S3 provider, customized credentials, etc.). Below is a sample compose file which you can download, modify as needed, and use with `docker compose up` to get a running Cryostat instance on your workstation. This of course requires `docker` and `docker-compose` to be installed and working on your machine. You will need to either use the `smoketest.bash` script locally to initialize the Cryostat configuration volumes, or else download the preset `.tar.gz` archives linked below `docker volume import` each one.
 
 - [auth_proxy_cfg.tar.gz](compose/auth_proxy_cfg.tar.gz)
 - [auth_proxy_certs.tar.gz](compose/auth_proxy_certs.tar.gz)
@@ -8,6 +8,7 @@ Check the [`README Run` section](https://github.com/cryostatio/cryostat?tab=read
 - [credentials.tar.gz](compose/credentials.tar.gz)
 
 Once you have downloaded these volume initialization files, you can create your local volumes:
+
 ```bash
 for i in *.tar.gz ; do \
     f=$(echo $i | cut -d. -f1); \
@@ -16,7 +17,7 @@ for i in *.tar.gz ; do \
 done
 ```
 
-Then, copy this YAML content into a file named `cryostat-compose.yml` and run `docker compose up -f cryostat-compose-yml`. Wait for the services to come up, then visit `https://localhost:8443` in your browser. The default login credentials in this setup are `user:pass`.
+Then, copy this YAML content into a file named `cryostat-compose.yml` and run `docker compose up -f cryostat-compose-yml`. Once this comes up you can open [`https://localhost:8443`](https://localhost:8443) in your browser to visit the Cryostat UI. The default credentials are `user:pass`.
 
 ```yaml
 name: compose
