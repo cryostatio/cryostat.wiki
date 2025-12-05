@@ -17,7 +17,7 @@ for i in *.tar.gz ; do \
 done
 ```
 
-Then, copy this YAML content into a file named `cryostat-compose.yml` and run `docker compose up -f cryostat-compose-yml`. Once this comes up you can open [`https://localhost:8443`](https://localhost:8443) in your browser to visit the Cryostat UI. The default credentials are `user:pass`.
+Then, copy this YAML content into a file named `cryostat-compose.yml` and run `docker compose up -f cryostat-compose-yml`. Once this comes up you can open [`https://localhost:8443`](https://localhost:8443) in your browser to visit the Cryostat UI. The default credentials are `user:pass`. You may need to make some minor adjustments if you take this YAML file directly rather than generating it by running `smoketest.bash` for yourself - for example, this YAML hardcodes the Podman socket path at `/run/user/1000/podman/podman.sock`. If your user uid is not 1000, you do have rootless Podman configured, or you do not use Podman at all, then this will need to be modified to suit your scenario.
 
 ```yaml
 name: compose
