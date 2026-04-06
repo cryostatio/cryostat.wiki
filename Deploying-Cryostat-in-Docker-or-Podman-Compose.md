@@ -1,19 +1,19 @@
-Check the [`README Run` section](https://github.com/cryostatio/cryostat?tab=readme-ov-file#dockerpodman-compose) for complete details on how to customize and generate your own compose file for different use cases (ex. external S3 provider, customized credentials, etc.). Below is a sample compose file which you can download, modify as needed, and use with `docker compose up` to get a running Cryostat instance on your workstation. This of course requires `docker` and `docker-compose` to be installed and working on your machine. You will need to either use the `smoketest.bash` script locally to initialize the Cryostat configuration volumes, or else download the preset `.tar.gz` archives linked below `docker volume import` each one.
+Check the [`README Run` section](https://github.com/cryostatio/cryostat?tab=readme-ov-file#dockerpodman-compose) for complete details on how to customize and generate your own compose file for different use cases (ex. external S3 provider, customized credentials, etc.). Below is a sample compose file which you can download, modify as needed, and use with `docker compose up` to get a running Cryostat instance on your workstation. This of course requires `docker` and `docker-compose` to be installed and working on your machine. You will need to either use the `smoketest.bash` script locally to initialize the Cryostat configuration volumes, or else download the preset `.tar` archives linked below and `docker volume import` each one.
 
-- [auth_proxy_cfg.tar.gz](compose/auth_proxy_cfg.tar.gz)
-- [auth_proxy_certs.tar.gz](compose/auth_proxy_certs.tar.gz)
-- [jmxtls_cfg.tar.gz](compose/jmxtls_cfg.tar.gz)
-- [templates.tar.gz](compose/templates.tar.gz)
-- [probes.tar.gz](compose/probes.tar.gz)
-- [credentials.tar.gz](compose/credentials.tar.gz)
+- [auth_proxy_cfg.tar](compose/auth_proxy_cfg.tar)
+- [auth_proxy_certs.tar](compose/auth_proxy_certs.tar)
+- [jmxtls_cfg.tar](compose/jmxtls_cfg.tar)
+- [templates.tar](compose/templates.tar)
+- [probes.tar](compose/probes.tar)
+- [credentials.tar](compose/credentials.tar)
 
 Once you have downloaded these volume initialization files, you can create your local volumes:
 
 ```bash
-for i in *.tar.gz ; do \
+for i in *.tar ; do \
     f=$(echo $i | cut -d. -f1); \
     docker volume create $f; \
-    docker volume import $f $f.tar.gz; \
+    docker volume import $f $f.tar; \
 done
 ```
 
